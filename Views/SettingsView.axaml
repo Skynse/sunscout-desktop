@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SunScout.Desktop.ViewModels"
+             x:Class="SunScout.Desktop.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="28" Spacing="20" MaxWidth="820">
+      <StackPanel Spacing="6">
+        <TextBlock Text="Settings" Classes="page-title" />
+        <TextBlock Text="{Binding DecoderDescription}" Classes="page-subtitle" />
+      </StackPanel>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="RTMP live feed" Classes="section-title" />
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Port" VerticalAlignment="Center" Classes="muted" />
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding RtmpPort}" Width="140" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="App name" VerticalAlignment="Center" Classes="muted" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding RtmpApp}" />
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Stream key" VerticalAlignment="Center" Classes="muted" />
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding RtmpStreamKey}" PlaceholderText="Leave blank for DJI" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Models &amp; storage" Classes="section-title" />
+          <StackPanel Spacing="6">
+            <TextBlock Text="Classifier ONNX" Classes="muted" FontSize="12" />
+            <TextBox Text="{Binding ClassifierModelPath}" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Text="YOLO detector ONNX" Classes="muted" FontSize="12" />
+            <TextBox Text="{Binding DetectorModelPath}" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Text="Data directory" Classes="muted" FontSize="12" />
+            <TextBox Text="{Binding DataDirectory}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Text="Inspection pipeline" Classes="section-title" />
+          <CheckBox Content="Use YOLO panel detection before classification" IsChecked="{Binding UseDetectorBeforeClassify}" />
+          <CheckBox Content="Auto-run inspection when importing images" IsChecked="{Binding AutoRunInspectionOnImport}" />
+          <CheckBox Content="Auto-save detected panels from live feed" IsChecked="{Binding AutoCapturePanelsOnLiveFeed}" />
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Detector confidence" Classes="muted" VerticalAlignment="Center" />
+            <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding DetectorConfidence}" Width="140" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Detector IoU" Classes="muted" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding DetectorIou}" Width="140" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Panel capture delay (ms)" Classes="muted" VerticalAlignment="Center" />
+            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding PanelCaptureIntervalMs}" Width="140" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Max panels per capture" Classes="muted" VerticalAlignment="Center" />
+            <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding MaxPanelsPerCapture}" Width="140" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Panel dedupe IoU" Classes="muted" VerticalAlignment="Center" />
+            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding PanelCaptureDedupeIou}" Width="140" HorizontalAlignment="Left" />
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Overlay refresh (ms)" Classes="muted" VerticalAlignment="Center" />
+            <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding LiveOverlayIntervalMs}" Width="140" HorizontalAlignment="Left" />
+          </Grid>
+          <CheckBox Content="Show live bounding boxes on RTMP preview" IsChecked="{Binding ShowLiveOverlays}" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button Content="Save settings" Command="{Binding SaveSettingsCommand}" MinWidth="140" />
+        <Button Classes="danger" Content="Clear all local data" Command="{Binding ClearAllDataCommand}" />
+      </StackPanel>
+      <TextBlock Text="{Binding StatusText}" Foreground="#7FA6E8" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

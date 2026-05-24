@@ -1,0 +1,74 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SunScout.Desktop.ViewModels"
+        x:Class="SunScout.Desktop.Views.AssetDetailWindow"
+        x:DataType="vm:AssetDetailViewModel"
+        Title="{Binding Title}"
+        Width="1000"
+        Height="740"
+        MinWidth="860"
+        MinHeight="580"
+        Background="#0D0F14">
+  <Grid ColumnDefinitions="*,320" Margin="24" ColumnSpacing="18">
+    <Border Grid.Column="0" Classes="panel" Padding="12">
+      <Image Source="{Binding Image}" Stretch="Uniform" />
+    </Border>
+
+    <ScrollViewer Grid.Column="1">
+      <StackPanel Spacing="14">
+        <TextBlock Text="Asset detail" Classes="page-title" FontSize="22" />
+
+        <Border Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Prediction" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding PredictedLabel}" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding ConfidenceText}" Classes="muted" />
+            <TextBlock Text="{Binding PanelSummary}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding MatchStatus}" Foreground="#7FA6E8" />
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Text="Manual label" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding Labels}" SelectedItem="{Binding UserLabel}" />
+            <TextBlock Text="Notes" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Notes}" AcceptsReturn="True" MinHeight="90" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="Save label" Command="{Binding SaveCommand}" />
+              <Button Classes="secondary" Content="Re-inspect" Command="{Binding ReinspectCommand}"
+                      IsEnabled="{Binding !IsReinspecting}" />
+            </StackPanel>
+            <StackPanel Spacing="8" IsVisible="{Binding IsReinspecting}">
+              <TextBlock Text="Running ONNX inspection…" Classes="muted" FontSize="12" />
+              <ProgressBar IsIndeterminate="True" Height="8" CornerRadius="4" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" IsVisible="{Binding !!Detections.Count}">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Detected panels" Classes="section-title" />
+            <ItemsControl ItemsSource="{Binding Detections}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DetectionOverlayViewModel">
+                  <Border Background="#12151D" CornerRadius="10" Padding="12" Margin="0,0,0,8">
+                    <StackPanel Spacing="4">
+                      <TextBlock Text="{Binding ClassName}" FontWeight="SemiBold" />
+                      <TextBlock Classes="muted" FontSize="12"
+                                 Text="{Binding FaultLabel, StringFormat=Fault: {0}}" />
+                      <TextBlock Classes="muted" FontSize="12"
+                                 Text="{Binding FaultConfidence, StringFormat=Confidence: {0}}" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <TextBlock Text="{Binding ErrorText}" Foreground="#FFB4BE" TextWrapping="Wrap" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SunScout.Desktop.ViewModels"
+             xmlns:controls="using:SunScout.Desktop.Controls"
+             x:Class="SunScout.Desktop.Views.LiveFeedView"
+             x:DataType="vm:LiveFeedViewModel">
+  <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="24" RowSpacing="14">
+    <Border Grid.Row="0" Classes="card">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Live RTMP feed" Classes="section-title" />
+          <TextBlock Text="{Binding StatusText}" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding PublishUrl, StringFormat=Publish to: {0}}" Classes="muted" FontSize="12" />
+          <TextBlock Text="{Binding DjiHint}" Foreground="#7FA6E8" FontSize="12" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+          <Button Content="Start server" Command="{Binding StartServerCommand}" />
+          <Button Classes="secondary" Content="Stop" Command="{Binding StopServerCommand}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Classes="panel" Padding="0" MinHeight="360">
+      <Grid Margin="8">
+        <controls:VideoDetectionOverlay Frame="{Binding VideoFrame}"
+                                        Detections="{Binding LiveDetections}"
+                                        HorizontalAlignment="Stretch"
+                                        VerticalAlignment="Stretch"
+                                        IsVisible="{Binding HasVideo}" />
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="480" Spacing="10"
+                    IsVisible="{Binding !HasVideo}">
+          <TextBlock Text="Waiting for stream" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding WaitingMessage}" Classes="muted" TextWrapping="Wrap" TextAlignment="Center" />
+        </StackPanel>
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12"
+                Background="#CC12151D" BorderBrush="#5B7FBD" BorderThickness="1"
+                CornerRadius="8" Padding="10,6"
+                IsVisible="{Binding HasLiveDetections}">
+          <TextBlock Text="{Binding LiveDetectionSummary}" FontSize="12" Foreground="#C5CAE0" />
+        </Border>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="2" Classes="card">
+      <Grid ColumnDefinitions="*,*,*,Auto" ColumnSpacing="16">
+        <StackPanel>
+          <TextBlock Text="{Binding FrameCount}" FontSize="22" FontWeight="Bold" />
+          <TextBlock Text="Frames" Classes="muted" FontSize="11" />
+        </StackPanel>
+        <StackPanel Grid.Column="1">
+          <TextBlock Text="{Binding Fps, StringFormat={}{0:F1}}" FontSize="22" FontWeight="Bold" />
+          <TextBlock Text="FPS" Classes="muted" FontSize="11" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Text="{Binding Resolution}" FontSize="22" FontWeight="Bold" />
+          <TextBlock Text="Resolution" Classes="muted" FontSize="11" />
+        </StackPanel>
+        <Button Grid.Column="3" Content="Inspect frame" Command="{Binding ClassifyCurrentFrameCommand}"
+                VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="3" Classes="card">
+      <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <ComboBox ItemsSource="{Binding Projects}" SelectedItem="{Binding CaptureProject}"
+                    PlaceholderText="Save frames to project…">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:ProjectItemViewModel">
+                <TextBlock Text="{Binding Name}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Grid.Column="1" Classes="secondary" Content="Save frame" Command="{Binding CaptureFrameCommand}"
+                  MinWidth="130" />
+        </Grid>
+        <Grid ColumnDefinitions="*,140" ColumnSpacing="12">
+          <StackPanel Spacing="8" VerticalAlignment="Center">
+            <CheckBox Content="Auto-save detected panels (ONNX YOLO)" IsChecked="{Binding AutoCapturePanels}" />
+            <CheckBox Content="Show live bounding boxes" IsChecked="{Binding ShowLiveOverlays}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4">
+            <TextBlock Text="Capture delay (ms)" Classes="muted" FontSize="11" />
+            <TextBox Text="{Binding PanelCaptureIntervalMs}" />
+          </StackPanel>
+        </Grid>
+        <TextBlock Text="{Binding CaptureStatusText}" Foreground="#9FD89F" FontSize="12" TextWrapping="Wrap"
+                   IsVisible="{Binding !!CaptureStatusText}" />
+        <TextBlock Text="{Binding LastClassification, StringFormat=Last result: {0}}"
+                   Foreground="#7FA6E8" FontSize="12" TextWrapping="Wrap"
+                   IsVisible="{Binding !!LastClassification}" />
+        <TextBlock Text="{Binding ErrorText}" Foreground="#FFB4BE" TextWrapping="Wrap"
+                   IsVisible="{Binding !!ErrorText}" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

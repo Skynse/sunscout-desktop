@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SunScout.Desktop.Views.Dialogs.CreateProjectDialog"
+        Title="New project"
+        Width="500"
+        MinHeight="440"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        Background="#0D0F14"
+        CanResize="True"
+        MinWidth="440">
+  <Grid RowDefinitions="*,Auto" Margin="24">
+    <Border Grid.Row="0" Classes="card">
+      <StackPanel Spacing="16">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Create inspection project" Classes="page-title" FontSize="22" />
+          <TextBlock Classes="page-subtitle"
+                     Text="Projects store imported images, labels, detections, and analysis runs locally." />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Name" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+          <TextBox x:Name="NameBox" PlaceholderText="Site A rooftop survey" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Description" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+          <TextBox x:Name="DescriptionBox" AcceptsReturn="True" MinHeight="72" MaxHeight="120"
+                   TextWrapping="Wrap" PlaceholderText="Optional notes about this dataset" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+          <TextBlock Text="Primary source" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+          <ComboBox x:Name="SourceCombo">
+            <ComboBoxItem Content="mixed" />
+            <ComboBoxItem Content="drone" />
+            <ComboBoxItem Content="phone" />
+            <ComboBoxItem Content="rtmp" />
+          </ComboBox>
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" Foreground="#FFB4BE" TextWrapping="Wrap" MinHeight="18" />
+      </StackPanel>
+    </Border>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,16,0,0">
+      <Button Classes="secondary" Content="Cancel" Click="OnCancelClick" MinWidth="100" />
+      <Button Content="Create project" Click="OnCreateClick" MinWidth="130" IsDefault="True" />
+    </StackPanel>
+  </Grid>
+</Window>

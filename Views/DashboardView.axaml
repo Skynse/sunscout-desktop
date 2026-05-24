@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SunScout.Desktop.ViewModels"
+             x:Class="SunScout.Desktop.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="20" Margin="28" MaxWidth="1100">
+      <StackPanel Spacing="6">
+        <TextBlock Text="Dashboard" Classes="page-title" />
+        <TextBlock Text="{Binding WorkflowHint}" Classes="page-subtitle" />
+      </StackPanel>
+
+      <UniformGrid Columns="3" Margin="0,4,0,0">
+        <Border Classes="card" Margin="0,0,10,10">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Projects" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding ProjectCount}" FontSize="32" FontWeight="Bold" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Margin="0,0,10,10">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Assets" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding AssetCount}" FontSize="32" FontWeight="Bold" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Margin="0,0,0,10">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Analyzed" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding AnalyzedCount}" FontSize="32" FontWeight="Bold" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Margin="0,0,10,0">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Labeled" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding LabeledCount}" FontSize="32" FontWeight="Bold" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Margin="0,0,10,0">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Fault predictions" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding FaultCount}" FontSize="32" FontWeight="Bold" Foreground="#F08A96" />
+          </StackPanel>
+        </Border>
+        <Border Classes="card">
+          <StackPanel Spacing="6">
+            <TextBlock Text="Live RTMP" Classes="muted" FontSize="12" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding RtmpStatus}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </UniformGrid>
+
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <Border Grid.Column="0" Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Inspection models" Classes="section-title" />
+            <Border Background="#12151D" CornerRadius="10" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding DetectorStatus}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding ModelStatus}" TextWrapping="Wrap" Classes="muted" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Text="Live feed" Classes="section-title" />
+            <TextBlock Text="{Binding PublishUrl}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding DataDirectory}" Classes="muted" FontSize="11" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
